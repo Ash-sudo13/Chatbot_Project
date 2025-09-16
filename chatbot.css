@@ -1,0 +1,65 @@
+.Header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  margin-bottom: 20px;
+  /*margin-left: 300px;
+  margin-right: 300px;*/
+}
+
+.inputMessage {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  margin-right: 10px;
+}
+
+.sendButton {
+  padding: 10px 15px;
+  border: none;
+  border-radius: 10px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+}
+
+.sendButton:hover {
+  background-color: #218838;
+}
+
+.messageRow {
+    display: flex;
+    justify-content: right;
+    margin-bottom: 15px;
+  /*margin-left: 300px;
+  margin-right: 300px;*/
+}
+
+.messageContent {
+  padding-left: 15px;
+  padding-right: 15px;
+  padding-top: 20px;
+  border-radius: 10px;
+  background-color: whitesmoke;
+  margin-right: 10px;
+
+}
+
+.avatar-img {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  margin-right: 10px;
+  object-fit: cover;
+  
+}
+
+.botRow{
+    display: flex;
+    justify-content: left;
+    margin-bottom: 15px;
+  /*margin-left: 300px;
+    margin-right: 300px;*/
+
+}

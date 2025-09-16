@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title> Chatbot</title>
+    <link href="chatbot.css" rel="stylesheet"/>
+  </head>
+  <body>
+    <div class="js-container"></div>
+    <script src="https://unpkg.com/supersimpledev/Chatbot.js"></script>
+    <script src="https://unpkg.com/supersimpledev/dayjs.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react.js"></script>
+    <script src="https://unpkg.com/supersimpledev/react-dom.js"></script>
+
+    <script src="https://unpkg.com/supersimpledev/babel.js"></script>
+    <script type="text/babel">
+
+    
+      function App() {
+        const [chatMessages, setChatMessages] = React.useState([
+          { message: "Hello World !", sender: "user", id: "id1" },
+          { message: "How Can I help You !", sender: "bot", id: "id2" }
+        ]);
+        const [inputValue, setInputValue] = React.useState("");
+
+        function sendMessage() {
+          if (inputValue.trim() === "") return;
+          setChatMessages([
+            ...chatMessages,
+            {
+              message: inputValue,
+              sender: "user",
+              id: Date.now().toString()
+            }
+          ]);
+          setInputValue("");
+
+          const response = Chatbot.getResponse(inputValue);
+          setChatMessages(prevMessages => [
+            ...prevMessages,
+            {
+              message: response,
+              sender: "bot",
+              id: (Date.now() + 1).toString()
+            }
+          ]);
+        }
+
+        function handleInputChange(event) {
+          setInputValue(event.target.value);
+        }
+
+        return (
+          <>
+            <ChatInput
+              inputValue={inputValue}
+              onInputChange={handleInputChange}
+              onSend={sendMessage}
+            />
+            {chatMessages.map((msgObj) => (
+              <ChatMessage key={msgObj.id} message={msgObj.message} sender={msgObj.sender} />
+            ))}
+          </>
+        );
+      }
+
+      function ChatInput({ inputValue, onInputChange, onSend }) {
+        return (
+          <div className="Header">
+            <input
+              type="text"
+              placeholder="Send a message to Chatbot"
+              className="inputMessage"
+              value={inputValue}
+              onChange={onInputChange}
+              onKeyDown={e => { if (e.key === 'Enter') onSend(); }}
+            />
+            <button className="sendButton" onClick={onSend}>Send</button>
+          </div>
+        );
+      }
+
+      function ChatMessage({ message, sender }) {
+        if (sender === "bot") {
+          return (
+            <div className="botRow">
+              <div><img src="bot-avatar.png" alt="Bot Avatar" className="avatar-img" /></div>
+              <div className="messageContent">{message}</div>
+            </div>
+          );
+        } else if (sender === "user") {
+          return (
+            <div className="messageRow">
+              <div className="messageContent">{message}</div>
+              <div><img src="user-avatar.png" alt="User Avatar" className="avatar-img" /></div>
+            </div>
+          );
+        } else {
+          return null;
+        }
+      }
+
+
+      const container = document.querySelector(".js-container");
+      ReactDOM.createRoot(container).render(<App />);
+    </script>
+  </body>
+</html>
