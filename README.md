@@ -1,0 +1,1 @@
+This is a very basic chatbot that I have created while learning React.js, Currently it has very limited functionalities i.e. currently it can flip a coin,roll a dice and tells todays date but soon i will be integrating it with ai and it will be able to answer complex questions also
